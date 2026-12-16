@@ -44,7 +44,7 @@ jobs:
         run: python -m cyberbrief
       - name: Upload dry-run output
         if: ${{ inputs.dry_run }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: brief-preview
           path: output/
