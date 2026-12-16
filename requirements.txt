@@ -1,5 +1,5 @@
 anthropic>=0.40
-feedparser>=6.0
+feedparser>=6.0.14
 requests>=2.31
 trafilatura>=1.8
 PyYAML>=6.0
