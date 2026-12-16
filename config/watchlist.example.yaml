@@ -1,0 +1,17 @@
+# EXAMPLE ONLY. Your real watchlist goes in the WATCHLIST GitHub secret
+# (or config/watchlist.yaml locally, which is gitignored).
+# Don't commit your employer's real vendors/products to a public repo.
+vendors:
+  - Microsoft
+  - Fortinet
+  - Cisco
+products:
+  - Exchange
+  - FortiGate
+  - Citrix NetScaler
+keywords:
+  - credit union
+  - core banking
+  - wire fraud
+  - NCUA
+  - FFIEC

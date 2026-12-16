@@ -1,0 +1,51 @@
+name: Daily Cyber Brief
+
+on:
+  schedule:
+    # 13:07 UTC = 6:07 AM in Phoenix (Arizona has no DST, so this never shifts).
+    # GitHub's scheduler often runs late, so starting ~20 min early keeps
+    # delivery around 6:30 AM. Cron is always UTC.
+    - cron: "7 13 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (build the brief as an artifact, don't send email)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-brief
+  cancel-in-progress: false
+
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Build and send brief
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          BRIEF_TO: ${{ secrets.BRIEF_TO }}
+          BRIEF_FROM: ${{ vars.BRIEF_FROM }}
+          WATCHLIST: ${{ secrets.WATCHLIST }}
+          SCORE_MODEL: ${{ vars.SCORE_MODEL }}
+          WRITER_MODEL: ${{ vars.WRITER_MODEL }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+        run: python -m cyberbrief
+      - name: Upload dry-run output
+        if: ${{ inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: brief-preview
+          path: output/
+          retention-days: 3

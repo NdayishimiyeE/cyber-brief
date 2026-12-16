@@ -1,0 +1,13 @@
+# Secrets and private config - never commit
+.env
+config/watchlist.yaml
+
+# Local output
+output/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/

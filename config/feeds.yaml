@@ -1,0 +1,35 @@
+# RSS/Atom sources. A feed that fails is logged and skipped; the run continues.
+# Add or remove freely. "weight" nudges ranking (1.0 = neutral).
+feeds:
+  # News
+  - name: BleepingComputer
+    url: https://www.bleepingcomputer.com/feed/
+  - name: The Record
+    url: https://therecord.media/feed
+  - name: The Hacker News
+    url: https://feeds.feedburner.com/TheHackersNews
+  - name: SecurityWeek
+    url: https://www.securityweek.com/feed/
+  - name: Dark Reading
+    url: https://www.darkreading.com/rss.xml
+  - name: Krebs on Security
+    url: https://krebsonsecurity.com/feed/
+    weight: 1.2
+
+  # Government / primary
+  - name: CISA Advisories
+    url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+    weight: 1.3
+  - name: SANS ISC
+    url: https://isc.sans.edu/rssfeed_full.xml
+
+  # Threat intel research
+  - name: Microsoft Security Blog
+    url: https://www.microsoft.com/en-us/security/blog/feed/
+  - name: Unit 42
+    url: https://unit42.paloaltonetworks.com/feed/
+  - name: Cisco Talos
+    url: https://blog.talosintelligence.com/rss/
+  - name: The DFIR Report
+    url: https://thedfirreport.com/feed/
+    weight: 1.2

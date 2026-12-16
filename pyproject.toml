@@ -1,0 +1,9 @@
+[project]
+name = "cyber-brief"
+version = "1.0.0"
+description = "Daily tailored cybersecurity news brief: RSS + CISA KEV, LLM triage and summaries, delivered by email via GitHub Actions."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
